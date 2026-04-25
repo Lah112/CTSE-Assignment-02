@@ -1,0 +1,37 @@
+
+---
+
+## Complete Setup Instructions
+
+```bash
+# 1. Create project directory
+mkdir research-agent-system
+cd research-agent-system
+
+# 2. Create all directories
+mkdir agents tools state tests logs research_workspace
+
+# 3. Create all Python files (copy the code above into each file)
+
+# 4. Create requirements.txt and config.yaml
+
+# 5. Setup virtual environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# 6. Install dependencies
+pip install -r requirements.txt
+
+# 7. Start Ollama (in separate terminal)
+ollama serve
+
+# 8. Pull models
+ollama pull llama3.2:3b
+ollama pull qwen2.5:3b
+ollama pull phi3:mini
+
+# 9. Run the system
+python main.py "Benefits of Artificial Intelligence"
+
+# 10. Run tests
+pytest tests/test_harness.py -v

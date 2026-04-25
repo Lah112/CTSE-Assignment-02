@@ -1,0 +1,58 @@
+# Multi-Agent System Configuration
+# All agents run locally with zero cloud costs
+
+llm:
+  default_model: "llama3.2:3b"
+  fallback_model: "phi3:mini"
+  temperature: 0.7
+  low_temp: 0.3  # For review agent
+  
+agents:
+  researcher:
+    model: "llama3.2:3b"
+    temperature: 0.7
+    tools:
+      - web_search
+      - database
+      
+  analyst:
+    model: "qwen2.5:3b"
+    temperature: 0.5
+    tools:
+      - database
+      - calculator
+      
+  content_creator:
+    model: "llama3.2:3b"
+    temperature: 0.8
+    tools:
+      - file_io
+      - database
+      
+  reviewer:
+    model: "phi3:mini"
+    temperature: 0.3
+    tools:
+      - file_io
+
+tools:
+  web_search:
+    max_results: 5
+    timeout: 10
+    
+  file_io:
+    workspace_dir: "./research_workspace"
+    max_file_size: 10485760  # 10MB
+    
+  database:
+    db_path: "research.duckdb"
+    
+logging:
+  log_dir: "./logs"
+  log_level: "INFO"
+  checkpoint_interval: 1  # Checkpoint after each agent
+  
+testing:
+  llm_judge_model: "llama3.2:3b"
+  test_timeout: 60
+  threshold_score: 7
